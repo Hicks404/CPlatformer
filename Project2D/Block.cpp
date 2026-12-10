@@ -5,6 +5,14 @@ Block::Block()
 
 }
 
+Block::Block(float xPos, float yPos, float wid, float hei)
+{
+	xPosition = xPos;
+	yPosition = yPos;
+	width = wid;
+	height = hei;
+}
+
 Block::~Block()
 {
 	
@@ -50,6 +58,11 @@ float Block::GetHeight()
 float Block::GetRotation()
 {
 	return rotation;
+}
+
+void Block::Move(float x, float y)
+{
+	SetPosition(xPosition += x, yPosition += y);
 }
 
 void Block::Init(float xPos, float yPos, float wid, float hei, float rot)

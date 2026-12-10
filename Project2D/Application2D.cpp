@@ -12,28 +12,23 @@ Application2D::~Application2D() {
 }
 
 bool Application2D::startup() {
-	
+
 	m_2dRenderer = new aie::Renderer2D();
 
 	m_texture = new aie::Texture("./textures/numbered_grid.tga");
 	m_shipTexture = new aie::Texture("./textures/ship.png");
 
 	m_font = new aie::Font("./font/consolas.ttf", 32);
-	
+
 	m_timer = 0;
 
-	Block* block = new Block();
-	block->Init(100, 100, 50, 50, 0);
-	v_Blocks.emplace_back(block);
-
-	Block* block2 = new Block();
-	block2->Init(200, 100, 50, 50, 0);
-	v_Blocks.emplace_back(block2);
+	m_reader->SetupData("./Level1.txt");
+	//v_Blocks = m_reader->GetBlocks();
 
 	return true;
 }
 
-void Application2D::shutdown() 
+void Application2D::shutdown()
 {
 	// Clear blocks
 	for (Block* block : v_Blocks)

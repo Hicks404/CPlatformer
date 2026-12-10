@@ -6,6 +6,7 @@ class Block
 {
 public:
 	Block();
+	Block(float xPos, float yPos, float wid, float hei);
 
 	virtual ~Block();
 
@@ -14,13 +15,13 @@ private:
 
 protected:
 	float xPosition;
-	
+
 	float yPosition;
-	
+
 	float width;
-	
+
 	float height;
-	
+
 	float rotation;
 
 public:
@@ -34,7 +35,7 @@ public:
 	float GetXPosition();
 
 	float GetYPosition();
-	
+
 	float GetWidth();
 
 	float GetHeight();
@@ -42,7 +43,13 @@ public:
 	float GetRotation();
 
 public:
+	// Move block position
+	void Move(float x, float y);
+
+public:
+	// Initialise Block values
 	void Init(float xPos, float yPos, float wid, float hei, float rot = 0);
 
+	// Tick update
 	virtual void update(float deltaTime);
 };

@@ -5,10 +5,11 @@
 #include "Application.h"
 #include "Renderer2D.h"
 #include "Block.h"
+#include "LevelReader.h"
 
 using std::vector;
 
-class Application2D : public aie::Application 
+class Application2D : public aie::Application
 {
 public:
 	Application2D();
@@ -21,12 +22,14 @@ public:
 	virtual void draw();
 
 protected:
-	aie::Renderer2D*	m_2dRenderer;
-	aie::Texture*		m_texture;
-	aie::Texture*		m_shipTexture;
-	aie::Font*			m_font;
+	aie::Renderer2D* m_2dRenderer;
+	aie::Texture* m_texture;
+	aie::Texture* m_shipTexture;
+	aie::Font* m_font;
 
 	float m_timer;
+
+	LevelReader* m_reader;
 
 private:
 	vector<Block*> v_Blocks;
