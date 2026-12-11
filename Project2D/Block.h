@@ -7,6 +7,7 @@ class Block
 public:
 	Block();
 	Block(float xPos, float yPos, float wid, float hei);
+	Block(float xPos, float yPos, float wid, float hei, float rot);
 
 	virtual ~Block();
 

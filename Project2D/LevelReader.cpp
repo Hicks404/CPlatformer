@@ -17,6 +17,11 @@ LevelReader::~LevelReader()
 
 void LevelReader::AddBlock(Block* block)
 {
+	if (!block)
+	{
+		return;
+	}
+
 	v_Blocks.emplace_back(block);
 }
 
@@ -100,10 +105,11 @@ void LevelReader::SetupData(string levelDir)
 
 		if (current == "Block")
 		{
-			//std::cout << stof(strValues[0]) << "\n";
-			AddBlock(new Block(stof(strValues[0]), stof(strValues[1]), stof(strValues[2]), stof(strValues[3])));
+			std::cout << stof(strValues[0]) << "\n";
+			AddBlock(new Block(stof(strValues[0]), stof(strValues[1]), stof(strValues[2]), stof(strValues[3]), stof(strValues[4])));
 		}
 
+		current = "";
 		strValues.clear();
 	}
 

@@ -22,8 +22,8 @@ bool Application2D::startup() {
 
 	m_timer = 0;
 
-	m_reader->SetupData("./Level1.txt");
-	//v_Blocks = m_reader->GetBlocks();
+	m_reader.SetupData("./Level1.txt");
+	v_Blocks = m_reader.GetBlocks();
 
 	return true;
 }

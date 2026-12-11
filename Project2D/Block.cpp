@@ -13,6 +13,15 @@ Block::Block(float xPos, float yPos, float wid, float hei)
 	height = hei;
 }
 
+Block::Block(float xPos, float yPos, float wid, float hei, float rot)
+{
+	xPosition = xPos;
+	yPosition = yPos;
+	width = wid;
+	height = hei;
+	rotation = rot;
+}
+
 Block::~Block()
 {
 	

@@ -29,7 +29,7 @@ protected:
 
 	float m_timer;
 
-	LevelReader* m_reader;
+	LevelReader m_reader;
 
 private:
 	vector<Block*> v_Blocks;
