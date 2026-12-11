@@ -74,6 +74,7 @@ void LevelReader::SetupData(string levelDir)
 			if (cha == '=')
 			{
 				foundEqual = true;
+				continue;
 			}
 
 			if (foundEqual)
@@ -99,7 +100,7 @@ void LevelReader::SetupData(string levelDir)
 
 		if (current == "Block")
 		{
-			std::cout << stof(strValues[0]) << "\n";
+			//std::cout << stof(strValues[0]) << "\n";
 			AddBlock(new Block(stof(strValues[0]), stof(strValues[1]), stof(strValues[2]), stof(strValues[3])));
 		}
 
